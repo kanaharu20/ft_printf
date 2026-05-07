@@ -6,7 +6,7 @@
 /*   By: hkanamit <hkanamit@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/03 10:53:22 by hkanamit          #+#    #+#             */
-/*   Updated: 2026/05/05 21:12:12 by hkanamit         ###   ########.fr       */
+/*   Updated: 2026/05/07 14:35:15 by hkanamit         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,27 +31,29 @@ void	put_unsigned_nbr_base(unsigned int nbr, char *base, int *ret)
 		return ;
 }
 
-void	put_address(unsigned long long nbr, char *base, int *ret)
+void	put_address(unsigned long long nbr, char *base, int *ret, int flag)
 {
-	int	letter;
+	size_t	letter;
 
 	letter = 0;
 	while (base[letter])
 		letter++;
-	if (write(1, "0x", 2))
-		*ret += 2;
-	else
+	if (flag == 1)
 	{
-		*ret = -1;
-		return ;
-	}
-	while (nbr > 0)
-	{
-		put_char(base[nbr % letter], ret);
-		if (*ret == -1)
+		if (write(1, "0x", 2))
+			*ret += 2;
+		else
+		{
+			*ret = -1;
 			return ;
-		nbr /= letter;
+		}
+		flag = 0;
 	}
+	if (nbr >= letter)
+		put_address(nbr / letter, base, ret, flag);
+	put_char(base[nbr % letter], ret);
+	if (*ret == -1)
+		return ;
 }
 
 void	put_per_something(const char format, int *ret)
@@ -82,7 +84,7 @@ void	output_count(const char format, va_list args, int *ret)
 			ret);
 	else if (format == 'p')
 		put_address((unsigned long long)va_arg(args, void *),
-			"0123456789abcdef", ret);
+			"0123456789abcdef", ret, 1);
 	else if (format == '%')
 		put_char('%', ret);
 	else
@@ -112,28 +114,29 @@ int	ft_printf(const char *format, ...)
 	return (ret);
 }
 
-int	main(void)
-{
-	char			*s;
-	int				d;
-	int				i;
-	unsigned int	u;
-	char			c;
-	unsigned int	x;
-	unsigned int	X;
-	char			*p;
-	int				ret;
+// int	main(void)
+// {
+// 	char			*s;
+// 	int				d;
+// 	int				i;
+// 	unsigned int	u;
+// 	char			c;
+// 	unsigned int	x;
+// 	unsigned int	X;
+// 	char			*p;
+// 	int				ret;
 
-	ret = 0;
-	i = -42;
-	u = 2147483648;
-	x = 2147483648;
-	X = 2147483648;
-	p = &c;
-	c = 'o';
-	s = "world";
-	d = 42;
-	ret = ft_printf("Hell%c %s %d %i %% %u %x %X %p", c, s, d, i, u, x, X, *p);
-	printf("%d\n", ret);
-	return (0);
-}
+// 	ret = 0;
+// 	i = -42;
+// 	u = 2147483648;
+// 	x = 2147483648;
+// 	X = 2147483648;
+// 	p = &c;
+// 	c = 'o';
+// 	s = "world";
+// 	d = 42;
+// 	ret = ft_printf("Hell%c %s %d %i %% %u %x %X %p\n", c, s, d, i, u, x, X,
+// 			*p);
+// 	printf("%d\n", ret);
+// 	return (0);
+// }

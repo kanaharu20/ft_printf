@@ -6,7 +6,7 @@
 /*   By: hkanamit <hkanamit@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/05 15:35:25 by hkanamit          #+#    #+#             */
-/*   Updated: 2026/05/05 21:11:53 by hkanamit         ###   ########.fr       */
+/*   Updated: 2026/05/07 14:34:56 by hkanamit         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,14 @@ void	putstr(char *s, int *ret)
 	int	i;
 
 	i = 0;
+	if (s == NULL)
+	{
+		if (write(1, "(null)", 6))
+			*ret += 6;
+		else
+			*ret = -1;
+		return ;
+	}
 	while (s[i])
 	{
 		if (write(1, &s[i], 1))
