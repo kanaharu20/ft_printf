@@ -1,29 +1,42 @@
 *This project has been created as part of the 42 curriculum by hkanamit*
 
-# DESCRIPTION #
-The goal of this project is understanding how printf is assembled and works ,and new concept "variable length argument".
-# INSTRUCTION #
-You can compile and execute ft_printf by uncommenting main function.
-# RESOURCES #
-## Website ##
-- About variable length argument
+# ft_printf
 
-Qiita https://qiita.com/keitean/items/fd2be6710efe681cc516
+A re-implementation of the C standard library `printf` function.
 
-Qiita https://qiita.com/subaruf/items/657c67a1809515589a7c
+## Description
 
-Qiita https://qiita.com/labpixelitemzzb55094c476bae567220d
+The goal of this project is to understand how `printf` is assembled internally and to learn the concept of variable-length arguments (`va_list`).
 
-- Base number convert tool
+## Usage
 
-	https://hogehoge.tk/tool/number.html
+```bash
+make
+```
 
-## AI ##
+Link `libftprintf.a` to your project and include `ft_printf.h`.
 
-- To learn new concept like variable length argument.
+```c
+#include "ft_printf.h"
 
-## Asking friends ##
+ft_printf("Hello %s, you are %d years old.\n", name, age);
+```
 
-- To explore other solutions.
+### Supported format specifiers
 
-- To ask them to prereview my submission.
+| Specifier | Description |
+|-----------|-------------|
+| `%c` | Character |
+| `%s` | String |
+| `%d` / `%i` | Signed decimal integer |
+| `%u` | Unsigned decimal integer |
+| `%x` | Unsigned hexadecimal (lowercase) |
+| `%X` | Unsigned hexadecimal (uppercase) |
+| `%p` | Pointer address |
+| `%%` | Literal `%` |
+
+## Resources
+
+- [Variable-length arguments (Qiita)](https://qiita.com/keitean/items/fd2be6710efe681cc516)
+- [Variable-length arguments (Qiita)](https://qiita.com/subaruf/items/657c67a1809515589a7c)
+- [Base number converter](https://hogehoge.tk/tool/number.html)

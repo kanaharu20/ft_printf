@@ -6,7 +6,7 @@
 /*   By: hkanamit <hkanamit@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/03 10:53:22 by hkanamit          #+#    #+#             */
-/*   Updated: 2026/05/07 14:35:15 by hkanamit         ###   ########.fr       */
+/*   Updated: 2026/05/07 15:06:51 by hkanamit         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,16 +16,13 @@ void	put_unsigned_nbr_base(unsigned int nbr, char *base, int *ret)
 {
 	unsigned int	letter;
 
-	if (nbr < 0)
-	{
-		*ret = -1;
-		return ;
-	}
 	letter = 0;
 	while (base[letter])
 		letter++;
 	if (nbr >= letter)
 		put_unsigned_nbr_base(nbr / letter, base, ret);
+	if (*ret == -1)
+		return ;
 	put_char(base[nbr % letter], ret);
 	if (*ret == -1)
 		return ;
@@ -51,6 +48,8 @@ void	put_address(unsigned long long nbr, char *base, int *ret, int flag)
 	}
 	if (nbr >= letter)
 		put_address(nbr / letter, base, ret, flag);
+	if (*ret == -1)
+		return ;
 	put_char(base[nbr % letter], ret);
 	if (*ret == -1)
 		return ;
