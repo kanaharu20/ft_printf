@@ -8,7 +8,7 @@ A re-implementation of the C standard library `printf` function.
 
 The goal of this project is to understand how `printf` is assembled internally and to learn the concept of variable-length arguments (`va_list`).
 
-## Usage
+## Instruction
 
 ```bash
 make
@@ -34,7 +34,9 @@ ft_printf("Hello %s, you are %d years old.\n", name, age);
 | `%X` | Unsigned hexadecimal (uppercase) |
 | `%p` | Pointer address |
 | `%%` | Literal `%` |
-
+## Chosen algorithm and data structure
+I used variable-length arguments (`va_list`) ,which is sitable to implement printf argument system.Because it can have valuable number of arguments.
+And I chose if and else conditions in oder to implement a variety of Specifier.
 ## Resources
 
 - [Variable-length arguments (Qiita)](https://qiita.com/keitean/items/fd2be6710efe681cc516)

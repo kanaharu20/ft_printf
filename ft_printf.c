@@ -6,7 +6,7 @@
 /*   By: hkanamit <hkanamit@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/03 10:53:22 by hkanamit          #+#    #+#             */
-/*   Updated: 2026/05/07 15:28:22 by hkanamit         ###   ########.fr       */
+/*   Updated: 2026/05/07 20:58:19 by hkanamit         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,17 @@ void	put_unsigned_nbr_base(unsigned int nbr, char *base, int *ret)
 		return ;
 }
 
+void	put_address_2(int *ret)
+{
+	if (write(1, "0x", 2) == 2)
+		*ret += 2;
+	else
+	{
+		*ret = -1;
+		return ;
+	}
+}
+
 void	put_address(unsigned long long nbr, char *base, int *ret, int flag)
 {
 	size_t	letter;
@@ -35,15 +46,16 @@ void	put_address(unsigned long long nbr, char *base, int *ret, int flag)
 	letter = 0;
 	while (base[letter])
 		letter++;
+	if (nbr == 0)
+	{
+		putstr("(nil)", ret);
+		return ;
+	}
 	if (flag == 1)
 	{
-		if (write(1, "0x", 2))
-			*ret += 2;
-		else
-		{
-			*ret = -1;
+		put_address_2(ret);
+		if (*ret == -1)
 			return ;
-		}
 		flag = 0;
 	}
 	if (nbr >= letter)
@@ -51,16 +63,6 @@ void	put_address(unsigned long long nbr, char *base, int *ret, int flag)
 	if (*ret == -1)
 		return ;
 	put_char(base[nbr % letter], ret);
-	if (*ret == -1)
-		return ;
-}
-
-void	put_per_something(const char format, int *ret)
-{
-	put_char('%', ret);
-	if (*ret == -1)
-		return ;
-	put_char(format, ret);
 	if (*ret == -1)
 		return ;
 }
@@ -106,36 +108,9 @@ int	ft_printf(const char *format, ...)
 		else
 			put_char(format[i], &ret);
 		if (ret < 0)
-			return (-1);
+			break ;
 		i++;
 	}
 	va_end(args);
 	return (ret);
 }
-
-// int	main(void)
-// {
-// 	char			*s;
-// 	int				d;
-// 	int				i;
-// 	unsigned int	u;
-// 	char			c;
-// 	unsigned int	x;
-// 	unsigned int	X;
-// 	char			*p;
-// 	int				ret;
-
-// 	ret = 0;
-// 	i = -42;
-// 	u = 2147483648;
-// 	x = 2147483648;
-// 	X = 2147483648;
-// 	p = &c;
-// 	c = 'o';
-// 	s = "world";
-// 	d = 42;
-// 	ret = ft_printf("Hell%c %s %d %i %% %u %x %X %p\n", c, s, d, i, u, x, X,
-// 			*p);
-// 	printf("%d\n", ret);
-// 	return (0);
-// }

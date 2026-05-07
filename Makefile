@@ -15,7 +15,7 @@ NAME = libftprintf.a
 CC = cc
 CFLAGS = -Wall -Werror -Wextra
 
-SOURCE = ft_printf.c ft_printf_2.c
+SOURCE = ft_printf.c ft_printf_2.c ft_printf_3.c
 
 OBJECT = $(SOURCE:.c=.o)
 
