@@ -6,7 +6,7 @@
 /*   By: hkanamit <hkanamit@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/05 15:35:25 by hkanamit          #+#    #+#             */
-/*   Updated: 2026/05/07 15:03:50 by hkanamit         ###   ########.fr       */
+/*   Updated: 2026/05/07 15:09:11 by hkanamit         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ void	put_nbr_2(int nbr, int *ret)
 	{
 		if (write(1, "-2147483648", 11))
 		{
-			*ret = +11;
+			*ret += 11;
 			return ;
 		}
 		else

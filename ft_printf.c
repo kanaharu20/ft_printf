@@ -6,7 +6,7 @@
 /*   By: hkanamit <hkanamit@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/03 10:53:22 by hkanamit          #+#    #+#             */
-/*   Updated: 2026/05/07 15:06:51 by hkanamit         ###   ########.fr       */
+/*   Updated: 2026/05/07 15:28:22 by hkanamit         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,7 +101,7 @@ int	ft_printf(const char *format, ...)
 	ret = 0;
 	while (format[i])
 	{
-		if (format[i] == '%')
+		if (format[i] == '%' && format[i + 1])
 			output_count(format[++i], args, &ret);
 		else
 			put_char(format[i], &ret);
